@@ -1,8 +1,6 @@
 # AGENTS.md
 
-Operational contract for AI coding agents working in a **Genesis** repository (v1.0, OpenCode-native agentic coding framework).
-
-Read this file before starting any task. When modifying framework artifacts or building software with Genesis, follow the workflow, vocabulary, skill contracts, and git guardrails below.
+Read this file before starting any task. When modifying framework artifacts or building software with it, follow the workflow, vocabulary, skill contracts, and git guardrails below.
 
 ---
 
@@ -20,80 +18,7 @@ When project documents disagree, resolve conflicts in this order (highest author
 
 ---
 
-## 2. Repository Map & Artifact Conventions
-
-Always use repository-relative paths (avoid leading slashes like `/dev/...` or `/test/tdd`).
-
-| Path | Purpose | Naming Pattern |
-| :--- | :--- | :--- |
-| `.opencode/agents/software-engineer.md` | Primary planning agent (`mode: all`) | Single file |
-| `.opencode/commands/*.md` | Slash commands driving planning & execution | `<command-name>.md` |
-| `.opencode/skills/<name>/SKILL.md` | Reusable agent skills & reference guides | `<skill-name>/SKILL.md` |
-| `dev/user-requirements.md` | Initial problem statement & user requirements | Single file |
-| `dev/glossary.md` | Ubiquitous domain vocabulary (no implementation details) | Single file |
-| `dev/ADR/` | Hard-to-reverse architectural decision records | `ADR-001.md`, `ADR-002.md`, ... |
-| `dev/system-architecture.md` | High-level system architecture (10-section template) | Single file |
-| `dev/system-design.md` | Detailed technical system design (11-section template) | Single file |
-| `dev/specs/` | Feature & project specifications | `spec-01.md`, `spec-02.md`, ... |
-| `dev/tickets/spec-XX/` | Vertical tracer-bullet tickets for a spec | `ticket-01.md`, `ticket-02.md`, ... |
-| `dev/code-review/` | Code review findings and bug reports | `spec-XX-ticket-XX.md` |
-| `dev/progress-tracker/` | Per-ticket completion & fix progress notes | `spec-XX-ticket-XX.md` |
-| `dev/why/` | Rationale, rejected alternatives, workarounds, constraints | `<topic>.md` + `index.md` |
-| `dev/CHANGELOG.md` | Record of *what* changed since the previous commit | Single file |
-| `tests/tdd/` | Red-to-green vertical-slice TDD tests | `spec-XX-ticket-XX-test-XX` |
-| `tests/characterization/` | Characterization tests for existing behavior | Project convention |
-
----
-
-## 3. Workflow & Slash Commands
-
-Genesis separates work into two phases: **interactive planning** (run by `.opencode/agents/software-engineer.md`) and **orchestrated execution** (run by sequential subagents with isolated context windows).
-
-### Phase 1: Planning (`agent: software-engineer`)
-
-Execute in order. Every planning command ends by spawning a fresh-context subagent to commit the resulting documents using `.opencode/skills/commit/SKILL.md`.
-
-1. **`/define-domain-model`** — Reads `dev/user-requirements.md`; runs `domain-modeling` to interview the user in design-tree rounds; updates `dev/glossary.md` inline; creates `dev/ADR/` entries only when warranted.
-2. **`/define-system-architecture`** — Reads requirements, glossary, and all ADRs; uses `codebase-design` and `documentation`; asks MCQs (with pros, cons, and a recommendation) for multi-option decisions; writes `dev/system-architecture.md`.
-3. **`/define-system-design`** — Reads requirements, glossary, ADRs, and system architecture; uses `codebase-design` and `documentation`; asks MCQs for multi-option decisions; writes `dev/system-design.md`.
-4. **`/define-project-specifications`** — Reads all upstream `dev/` docs; uses `to-spec` and `documentation`; synthesizes (no interview) specifications into `dev/specs/spec-XX.md`.
-5. **`/spec-to-ticket`** — Finds the **frontier spec** (earliest spec with no tickets in `dev/tickets/`); reads upstream `dev/` docs; uses `to-ticket` and `documentation`; writes vertical tracer-bullet tickets to `dev/tickets/spec-XX/ticket-XX.md`.
-
-### Phase 2: Execution (Subagent Orchestrators)
-
-Each step runs sequentially in a dedicated subagent so context stays focused.
-
-- **`/implement-next-ticket`** — Implements exactly **one** frontier ticket:
-  1. **Red**: Read the frontier ticket and relevant `dev/` docs. Apply `tdd` and `ponytail` to write failing tests in `tests/tdd/` (`spec-XX-ticket-XX-test-XX`). Run them and confirm they fail. Commit via `commit`.
-  2. **Green**: Apply `tdd` and `ponytail` to implement the minimum code needed to make the TDD tests pass. Commit the implementation via `commit`.
-  3. **Why**: Run `keep-the-why` to capture non-obvious decisions, rejected alternatives, or constraints. Commit via `commit` if changes were made.
-  4. **Docs**: Apply `documentation` to write `dev/progress-tracker/spec-XX-ticket-XX.md` and update `dev/CHANGELOG.md`. Commit via `commit`.
-- **`/fix-this-bug`** — Resolves bugs listed in the latest `dev/code-review/` document:
-  1. **Fix**: Read the latest `dev/code-review/` document and relevant `dev/` docs. Apply `tdd` and `ponytail` to fix the root cause (not just the symptom). Commit via `commit`.
-  2. **Why**: Run `keep-the-why`. Commit via `commit` if changes were made.
-  3. **Docs**: Apply `documentation` to write `dev/progress-tracker/spec-XX-ticket-XX.md` and update `dev/CHANGELOG.md`. Commit via `commit`.
-
----
-
-## 4. Skills Reference
-
-Load the matching `SKILL.md` before executing its workflow. Do not improvise around skill rules.
-
-| Skill | Path | When to Use & Core Mandate |
-| :--- | :--- | :--- |
-| `domain-modeling` | `.opencode/skills/domain-modeling/SKILL.md` | Interviewing in rounds (`Q1`, `Q2` with `➡️` recommendation phrased so "yes" accepts); updating `dev/glossary.md` inline; sparing ADRs. |
-| `codebase-design` | `.opencode/skills/codebase-design/SKILL.md` | Designing or reviewing module interfaces; includes `deepening.md` (dependency categories & seam discipline) and `design-it-twice.md` (3+ parallel subagent interface designs). |
-| `to-spec` | `.opencode/skills/to-spec/SKILL.md` | Synthesizing conversation + repo state into `dev/specs/spec-XX.md` using the 7-section template without interviewing. |
-| `to-ticket` | `.opencode/skills/to-ticket/SKILL.md` | Slicing a spec into vertical tracer-bullet tickets with blocking edges and `Status: ready-for-agent`. |
-| `tdd` | `.opencode/skills/tdd/SKILL.md` | Vertical-slice red→green loop; includes `tests.md` (behavior over internals) and `mocking.md` (boundary-only mocking). |
-| `ponytail` | `.opencode/skills/ponytail/SKILL.md` | Active on **every coding task**. Enforce YAGNI, reuse, stdlib, existing dependencies, and minimal root-cause diffs. |
-| `keep-the-why` | `.opencode/skills/keep-the-why/SKILL.md` | Recording decisions, rejected alternatives, workarounds, incidents, and constraints in `dev/why/`. |
-| `documentation` | `.opencode/skills/documentation/SKILL.md` | Authoring README, API docs, runbooks, architecture docs, onboarding guides, progress notes, and `CHANGELOG.md`. |
-| `commit` | `.opencode/skills/commit/SKILL.md` | Safe, scoped conventional commits with explicit user confirmation before committing. |
-
----
-
-## 5. Engineering & Design Rules
+## 2. Engineering & Design Rules
 
 ### Deep Modules (`codebase-design`)
 
@@ -135,7 +60,7 @@ Never simplify away trust-boundary input validation, data-loss error handling, s
 
 ---
 
-## 6. Documentation & Rationale Rules
+## 3. Documentation & Rationale Rules
 
 - **Glossary (`dev/glossary.md`)**: Keep definitions to 1–2 sentences covering what a concept *is* (not what it does), list rejected synonyms under `_Avoid_`, and exclude general programming concepts and implementation details. See `.opencode/skills/domain-modeling/glossary-format.md` (supports optional bilingual `_Persian equivalent term_` entries when a project requires them).
 - **ADRs (`dev/ADR/ADR-NNN.md`)**: Scan for the highest existing number and increment. Create an ADR **only** when all three are true: (1) hard to reverse, (2) surprising without context, and (3) a real trade-off with rejected alternatives.
@@ -151,22 +76,6 @@ Never simplify away trust-boundary input validation, data-loss error handling, s
 
 ---
 
-## 7. Git & Commit Guardrails
+## 4. Decisions
 
-All commits follow `.opencode/skills/commit/SKILL.md`:
-
-1. Inspect `git status --short --branch`, `git diff --stat`, and `git diff`.
-2. Stage **only** files belonging to the current task; leave unrelated edits, IDE state (`.openidea/`), and caches untouched.
-3. Verify staged changes with `git diff --cached --stat`, `git diff --cached`, and `git status --short`.
-4. Format messages as `<type>(optional-scope): <summary>` (`feat`, `fix`, `docs`, `test`, `refactor`), imperative, under ~72 characters.
-5. **Confirm the commit message and file list with the user** before committing.
-6. Never commit secrets, credentials, `.env` files, logs, or generated artifacts unless explicitly required.
-7. Never amend, rebase, force-push, reset, or delete branches unless explicitly asked.
-8. Report the resulting commit SHA, final status, and any unstaged/untracked files left behind.
-
----
-
-## 8. Notes on Current Framework Files
-
-- `tests/tdd/` is the canonical test directory (note that `.opencode/commands/implement-next-ticket.md` contains a path typo `/test/tdd` and says "commit tdd tests" in Step 2 where it means committing the implementation).
-- Some existing links inside `.opencode/agents/` and `.opencode/commands/` use leading slashes (e.g., `/dev/ADR/`); interpret them relative to the repository root.
+1. Test driven development in this framework, uses only `typescript` as the coding language and it uses `Vitest` as the testing framework for TDD.
