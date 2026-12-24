@@ -13,9 +13,10 @@ Make one intentional, verified commit without sweeping in unrelated work.
 1. Check repository state with `git status --short --branch`, `git diff --stat`, and `git diff`.
 2. Identify the files that belong to the requested change. Treat pre-existing user edits, local config, generated artifacts, dependency caches, build outputs, and unrelated formatting churn as out of scope unless the user explicitly includes them.
 3. Re-check with `git diff --cached --stat`, `git diff --cached`, and `git status --short`.
-4. Write a concise conventional commit message: `<type>(optional-scope): <summary>`.
-5. Ask user to confirm the commit message and files you want to commit.
-6. Commit, then report the commit SHA, final status, and any unstaged/untracked files left behind.
+4. Add the new files `git add .`.
+5. Write a concise conventional commit message: `<type>(optional-scope): <summary>`.
+6. Ask user to confirm the commit message and files you want to commit.
+7. Commit, then report the commit SHA, final status, and any unstaged/untracked files left behind.
 
 ## Guardrails
 
