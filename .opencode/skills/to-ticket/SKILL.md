@@ -34,7 +34,7 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 ### 4. Publish the tickets to the configured tracker
 
-Publish the first approved ticket for `spec-01` as `/dev/tickets/spec-01/ticket-01.md` then the second one as `/dev/tickets/spec-01/ticket-02.md` and go on. 
+Publish the first approved ticket for `spec-01` as `/templates/ticket-01.md` then the second one as `/dev/tickets/spec-01/ticket-02.md` and go on. 
 
 <local-ticket-template>
 
