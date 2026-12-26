@@ -1,5 +1,5 @@
 ---
-name: code-review-s-01-t-01
+name: CR-sp-01-ti-01
 ---
 
 # Code Review Spec 01 Ticket 01
