@@ -38,7 +38,7 @@ genesis/
 │   ├── glossary.md
 │   ├── system-architecture.md
 │   ├── system-design.md
-│   ├── CHANGELOG.md
+│   ├── changelog.md
 │   ├── ADR/                          # Architecture Decision Records (ADR-NNN.md)
 │   ├── specs/                        # Specifications (spec-XX.md)
 │   ├── tickets/spec-XX/              # Tracer-bullet tickets (ticket-XX.md)

@@ -69,7 +69,7 @@ Never simplify away trust-boundary input validation, data-loss error handling, s
   - Never invent rationale; classify **Evidence** (`confirmed` | `inferred` | `unknown`) and **Status** (`active` | `superseded` | `open` | `needs-review` | `pending-confirmation`) separately.
   - Record lowercase UUID `Id`, `Type` (`decision` | `workaround` | `incident` | `constraint` — one line per tag), and `Source` without personal names, handles, emails, or secrets.
   - Keep `dev/why/index.md` lean (one line per topic file) under the fixed `## 0`–`## 9`, `## A`–`## Z` heading skeleton.
-  - Do not record routine edits, style changes, or bug-fix corrections in `dev/why/` (corrections belong in `templates/CHANGELOG.md`).
+  - Do not record routine edits, style changes, or bug-fix corrections in `dev/why/` (corrections belong in `templates/changelog.md`).
 - **Specifications & Tickets**:
   - Avoid hardcoded file paths or full demos in `dev/specs/spec-XX.md` (prototype snippets encoding state machines, schemas, or type shapes are allowed when trimmed to decision-rich parts).
   - Size every ticket in `dev/tickets/spec-XX/ticket-XX.md` to fit in a single fresh context window, declare `Blocked by:`, set `Status: ready-for-agent`, and list verifiable acceptance criteria.
