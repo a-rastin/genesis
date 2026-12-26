@@ -7,7 +7,7 @@ This session is the orchestrator of subagents.
 
 Follow these steps one after another:
 
-1. Run a subagent with this prompt: "Find and read the frontier ticket, read necessary documents in [`/dev`](/dev) folder. Use [`/.opencode/skills/tdd/SKILL.md`](/.opencode/skills/tdd/SKILL.md) & [`/.opencode/skills/ponytail/SKILL.md`](/.opencode/skills/ponytail/SKILL.md) skills and generate one (only one) tdd red test for the ticket in [`/tests/tdd](/test/tdd) as `spec-XX-ticket-XX-test-XX`. Then run the test and make sure it fails (only the certain red test, do not run every other tests again and again). Then use [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill and commit that tdd test."
+1. Run a subagent with this prompt: "Find and read the frontier ticket, read necessary documents in [`/dev`](/dev) folder. Use [`/.opencode/skills/tdd/SKILL.md`](/.opencode/skills/tdd/SKILL.md) & [`/.opencode/skills/ponytail/SKILL.md`](/.opencode/skills/ponytail/SKILL.md) skills and generate one (only one) tdd red test for the ticket in [`/tests/tdd](/test/tdd) as `sp-XX-ti-XX-te-XX`. Then run the test and make sure it fails (only the certain red test, do not run every other tests again and again). Then use [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill and commit that tdd test."
 
 2. Run a subagent to use [`/.opencode/skills/tdd/SKILL.md`](/.opencode/skills/tdd/SKILL.md) & [`/.opencode/skills/ponytail/SKILL.md`](/.opencode/skills/ponytail/SKILL.md) skills and write only enough code to pass the red test (only the certain red test, do not run every other tests again and again). Then uses [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill and commit changes.
 

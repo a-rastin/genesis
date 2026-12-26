@@ -12,7 +12,7 @@ When project documents disagree, resolve conflicts in this order (highest author
 2. Accepted Architecture Decision Records in `dev/ADR/ADR-NNN.md`.
 3. `dev/glossary.md` (canonical domain terminology).
 4. `dev/system-architecture.md` and `dev/system-design.md`.
-5. Active specifications (`dev/specs/spec-XX.md`) and tickets (`dev/tickets/spec-XX/ticket-XX.md`).
+5. Active specifications (`dev/specs/sp-XX.md`) and tickets (`dev/tickets/sp-XX/ti-XX.md`).
 6. Existing tests in `tests/tdd/` and `tests/characterization/`.
 7. Rationale records in `dev/why/` (explain *why* decisions were made; do not override newer accepted ADRs).
 
@@ -81,3 +81,4 @@ Never simplify away trust-boundary input validation, data-loss error handling, s
 1. Test driven development in this framework, uses only `typescript` as the coding language and it uses `Vitest` as the testing framework for TDD.
 2. At the end of the project, there must be exactly one markdown file in the [`/dev/progress-tracker/](/dev/progress-tracker/) folder for each project's ticket, so for each ticket done, do not generate more that one markdown in the `progress-tracker`.
 3. Files in [`templates/`](/templates/) folder, are templates. Do not edit them. If you need a specific file, copy it in proper location.
+4. Abbreviations in file names: `sp` for spec or specification, `ti` for ticket, `te` for test, `PT` for progress-tracker and `CR` for code-review.

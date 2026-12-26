@@ -40,8 +40,8 @@ genesis/
 │   ├── system-design.md
 │   ├── changelog.md
 │   ├── ADR/                          # Architecture Decision Records (ADR-NNN.md)
-│   ├── specs/                        # Specifications (spec-XX.md)
-│   ├── tickets/spec-XX/              # Tracer-bullet tickets (ticket-XX.md)
+│   ├── specs/                        # Specifications (sp-XX.md)
+│   ├── tickets/sp-XX/              # Tracer-bullet tickets (ti-XX.md)
 │   ├── code-review/                  # Code review docs for /fix-this-bug
 │   ├── progress-tracker/             # Per-ticket completion notes
 │   └── why/                          # Rationale topic files & lean index.md
