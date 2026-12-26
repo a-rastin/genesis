@@ -14,9 +14,9 @@ Follow these steps one after another:
 Steps 1 and 2 are a loop, after step 2, go back to step one and generate the second red test and go on. Only go to step 3 if you made sure no more tests are needed for the ticket to implement (this loop should not take more that 10 turns to fully implement the ticket.).
 
 3. Run a subagent with this prompt:
-{Use [`/.opencode/skills/keep-the-why/SKILL.md`](/.opencode/skills/keep-the-why/SKILL.md) skill and only analyse changes since the last `docs(why)` commit. Then use [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill and commit keep-the-why changes (if present).}
+{Use [`/.opencode/skills/keep-the-why/SKILL.md`](/.opencode/skills/keep-the-why/SKILL.md) skill and only analyse changes since the last `docs(why)` commit. Then use [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill and commit keep-the-why changes (if present), (do not run any kind of test in this step).}
 
-4. Run a subagent to use [`/.opencode/skills/documentation/SKILL.md`](/.opencode/skills/documentation/SKILL.md) skill and write a progress note for this ticket in [`dev/progress-tracker`](dev/progress-tracker) as `spec-XX-ticket-XX.md`. Then creates/updates the [`dev/changelog.md`](dev/changelog.md). Then uses [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill to commit changes to the git.
+4. Run a subagent to use [`/.opencode/skills/documentation/SKILL.md`](/.opencode/skills/documentation/SKILL.md) skill and write a progress note for this ticket in [`dev/progress-tracker`](dev/progress-tracker) as `spec-XX-ticket-XX.md`. Then creates/updates the [`dev/changelog.md`](dev/changelog.md). Then uses [`/.opencode/skills/commit/SKILL.md`](/.opencode/skills/commit/SKILL.md) skill to commit changes to the git. Subagent should not run any test in this step.
 
 
 
